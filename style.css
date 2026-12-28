@@ -59,3 +59,28 @@ body {
   transform: scale(1.15);
   color: white;
 }
+
+body{
+  min-height:100vh;
+  background:linear-gradient(rgba(8,25,48,.72),rgba(8,25,48,.72)),url('Exterior.jpg') center/cover fixed no-repeat;
+}
+#loginBox,#signUpBox{padding-top:7vh;}
+#loginBox .card,#signUpBox .card{
+  border:none;border-radius:24px;padding:36px 30px !important;
+  background:rgba(255,255,255,.97);
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+#loginBox h4,#signUpBox h4{font-weight:800;color:#102a43;}
+#loginBox input,#signUpBox input{
+  height:52px;border-radius:12px;border:1px solid #dbe4ee;
+  background:#f4f7fb;padding:0 16px;
+}
+#loginBox input:focus,#signUpBox input:focus{
+  background:#fff;border-color:#e3b505;box-shadow:0 0 0 4px rgba(227,181,5,.18);
+}
+#loginBox button,#signUpBox button{
+  height:52px;border:none;border-radius:12px;font-weight:800;
+  background:linear-gradient(135deg,#f2c94c,#d99a00);color:#102a43;
+}
+#loginBox button:hover,#signUpBox button:hover{filter:brightness(1.07);}
+#loginBox a,#signUpBox a{color:#b88600;font-weight:700;text-decoration:none;}
