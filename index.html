@@ -53,7 +53,24 @@
    
   <div id="mainContent" class="container pt-3 pb-3" style="display:none;">
     <h2 class="text-center text-white mb-1">Vraj Residency,4th Parklands</h2>
-    <div class="dash-menu">
+    
+      <div class="about-card">
+  <div class="about-tag">BUY • RENT • INVEST</div>
+  <h3>We Sell & Let Apartments in Parklands</h3>
+  <p>
+    Vraj Residency offers modern luxury apartments for sale and for rent
+    in the heart of Parklands, Nairobi. Spacious 4-bedroom homes with
+    quality finishes, secure parking, lift, borehole water and 24/7 security,
+    ideal for families and investors.
+  </p>
+  <div class="about-actions">
+    <button onclick="showSection('book')">🏠 Book a Viewing</button>
+    <button onclick="showSection('services')">✨ View Amenities</button>
+  </div>
+</div>
+
+<div class="dash-menu">
+  <button onclick="showSection('home')">🏠 Home</button>
   <button onclick="showSection('photos')">📸 Photos</button>
   <button onclick="showSection('services')">✨ Services</button>
   <button onclick="showSection('book')">📅 Book Viewing</button>
@@ -91,11 +108,13 @@
 
 <script>
 function showSection(name){
-  document.getElementById('vrajCarousel').style.display = name=='photos' ? 'block':'none';
+  document.getElementById('photosSection').style.display = name=='photos' ? 'block':'none';
+  document.getElementById('vrajCarousel').style.display = name=='home' ? 'block':'none';
   ['services','book','settings'].forEach(s=>{
     document.getElementById(s+'Section').style.display = name==s ? 'block':'none';
   });
 }
+
 function bookViewing(){
   let n=document.getElementById('bookName').value;
   let d=document.getElementById('bookDate').value;
@@ -103,10 +122,42 @@ function bookViewing(){
 }
 </script>
 
-    <div id="vrajCarousel" class="carousel slide mx-auto shadow-lg" data-bs-ride="carousel" data-bs-interval="2000" style="max-width: 700px;">
+<div id="photosSection" class="dash-card" style="display:none;max-width:1100px;">
+  <h3>📸 Apartment Photos</h3>
+  <div class="photo-grid" id="photoGrid"></div>
+</div>
+<div id="photoViewer">
+  <button onclick="closePhoto()">×</button>
+  <img id="viewerImg"><p id="viewerText"></p>
+</div>
+<script>
+const photos=[
+["Exterior.jpg","Exterior View","Vraj Residency, Parklands"],
+["Sitting.jpg","Sitting Room","Spacious, natural light"],
+["Sitting-Wide-View.jpg","Spacious Living Room","Large windows, tiled floors"],
+["Sitting-Angle-View.jpg","Living Room","Open plan, balcony access"],
+["Kitchen.jpg","Modern Kitchen","Ample storage, spacious design"],
+["Dhobi-Area.jpg","Dhobi Area","Washing and drying space"],
+["Master-Bedroom.jpg","Master Bedroom","Wardrobes, en-suite"],
+["Bedroom2.jpg","Bedroom 2","Spacious and bright"],
+["Bedroom2-angle-view.jpg","Bedroom 2","Second angle view"],
+["Bedroom3.jpg","Bedroom 3","Spacious and bright"],
+["Bedroom4.jpg","Bedroom 4","Spacious and bright"]
+];
+document.getElementById('photoGrid').innerHTML=photos.map(p=>
+`<figure onclick="openPhoto('${p[0]}','${p[1]} - ${p[2]}')"><img src="${p[0]}"><figcaption>${p[1]}<span>${p[2]}</span></figcaption></figure>`).join('');
+function openPhoto(src,text){
+  document.getElementById('viewerImg').src=src;
+  document.getElementById('viewerText').innerText=text;
+  document.getElementById('photoViewer').style.display='block';
+}
+function closePhoto(){document.getElementById('photoViewer').style.display='none';}
+</script>
+<div id="vrajCarousel" class="carousel slide mx-auto" data-bs-ride="carousel" data-bs-interval="2000" style="max-width:700px;">
       <div class="carousel-inner rounded">
 
   <div class="carousel-item active">
+  
   <img src="Exterior.jpg" class="d-block w-100">
   <div class="carousel-caption"><h5>Exterior View</h5><p>Vraj Residency, Parklands - Secure modern building</p></div>
 </div>
