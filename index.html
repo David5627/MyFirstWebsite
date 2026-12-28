@@ -53,7 +53,55 @@
    
   <div id="mainContent" class="container pt-3 pb-3" style="display:none;">
     <h2 class="text-center text-white mb-1">Vraj Residency,4th Parklands</h2>
-    <p class="text-center text-white mb-3">4 Bedroom Luxury Apartment</p>
+    <div class="dash-menu">
+  <button onclick="showSection('photos')">📸 Photos</button>
+  <button onclick="showSection('services')">✨ Services</button>
+  <button onclick="showSection('book')">📅 Book Viewing</button>
+  <button onclick="showSection('settings')">⚙️ Settings</button>
+</div>
+
+<div id="servicesSection" class="dash-card" style="display:none;">
+  <h3>Services & Amenities</h3>
+  <div class="service-grid">
+    <div>🛗<b>Lift</b><span>Modern high-speed lift</span></div>
+    <div>🚗<b>Parking</b><span>Secure basement parking</span></div>
+    <div>💧<b>Borehole</b><span>Reliable water supply</span></div>
+    <div>🔐<b>Security</b><span>24/7 guards & CCTV</span></div>
+    <div>⚡<b>Backup Power</b><span>Generator for common areas</span></div>
+    <div>🏋️<b>Gym</b><span>Fully equipped gym</span></div>
+  </div>
+</div>
+
+<div id="bookSection" class="dash-card" style="display:none;">
+  <h3>Book a Viewing</h3>
+  <input id="bookName" class="form-control mb-2" placeholder="Your name">
+  <input id="bookPhone" class="form-control mb-2" placeholder="Phone number">
+  <input id="bookDate" type="date" class="form-control mb-3">
+  <button class="btn btn-warning w-100 fw-bold" onclick="bookViewing()">Request Viewing</button>
+  <p id="bookMsg" class="text-success mt-2"></p>
+</div>
+
+<div id="settingsSection" class="dash-card" style="display:none;">
+  <h3>Settings</h3>
+  <p>👤 My Account</p>
+  <p>🔔 Notifications: On</p>
+  <p>🌙 Theme: Luxury Dark</p>
+  <button class="btn btn-danger w-100" onclick="location.reload()">Logout</button>
+</div>
+
+<script>
+function showSection(name){
+  document.getElementById('vrajCarousel').style.display = name=='photos' ? 'block':'none';
+  ['services','book','settings'].forEach(s=>{
+    document.getElementById(s+'Section').style.display = name==s ? 'block':'none';
+  });
+}
+function bookViewing(){
+  let n=document.getElementById('bookName').value;
+  let d=document.getElementById('bookDate').value;
+  document.getElementById('bookMsg').innerText = n&&d ? '✅ Thank you '+n+', viewing requested for '+d : 'Please fill name and date';
+}
+</script>
 
     <div id="vrajCarousel" class="carousel slide mx-auto shadow-lg" data-bs-ride="carousel" data-bs-interval="2000" style="max-width: 700px;">
       <div class="carousel-inner rounded">

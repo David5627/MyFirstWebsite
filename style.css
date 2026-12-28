@@ -84,3 +84,13 @@ body{
 }
 #loginBox button:hover,#signUpBox button:hover{filter:brightness(1.07);}
 #loginBox a,#signUpBox a{color:#b88600;font-weight:700;text-decoration:none;}
+
+.dash-menu{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0;}
+.dash-menu button{border:none;border-radius:999px;padding:11px 20px;font-weight:700;background:rgba(255,255,255,.92);color:#102a43;box-shadow:0 8px 20px rgba(0,0,0,.25);}
+.dash-menu button:hover{background:#f2c94c;}
+.dash-card{background:rgba(255,255,255,.97);border-radius:24px;padding:28px;max-width:850px;margin:0 auto 25px;box-shadow:0 20px 45px rgba(0,0,0,.35);}
+.dash-card h3{font-weight:800;color:#102a43;margin-bottom:20px;}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;}
+.service-grid div{background:#f4f7fb;border-radius:18px;padding:20px;text-align:center;font-size:28px;}
+.service-grid b{display:block;font-size:17px;color:#102a43;margin:8px 0 4px;}
+.service-grid span{font-size:13px;color:#64748b;}
