@@ -15,13 +15,14 @@
   <nav style="background:blueviolet;">
   <div class="container d-flex justify-content-between align-items-center py-3">
     <a href="#" onclick="showSection('home')" style="color:white;font-size:26px;font-weight:800;text-decoration:none;">VRAJ <span style="font-weight:400;">RESIDENCY</span></a>
-    <button onclick="showSignIn()" class="btn btn-light fw-bold">🔒 MEMBER LOGIN</button>
+    <button id="memberBtn" onclick="openMember()" class="btn btn-light fw-bold">🔒 MEMBER LOGIN</button>
   </div>
   <div class="container pb-2">
     <button onclick="showSection('home')" class="btn btn-sm text-white fw-bold">🏠HOME</button>
-    <button onclick="showSection('photos')" class="btn btn-sm text-white fw-bold">🖼️PHOTOS</button>
-    <button onclick="showSection('services')" class="btn btn-sm text-white fw-bold">✨SERVICES</button>
-    <button onclick="showSection('settings')" class="btn btn-sm text-white fw-bold">⚙️SETTINGS</button>
+    
+   
+    <button onclick="showSection('photos')" class="btn btn-sm text-white fw-bold">🖼️ PHOTOS</button>
+    <button onclick="openProperties()" class="btn btn-sm text-white fw-bold">🏠 PROPERTIES</button>
     <button onclick="showSection('contact')" class="btn btn-sm text-white fw-bold">📞CONTACT</button>
     <button onclick="showSection('about')" class="btn btn-sm text-white fw-bold">ℹ️About Us</button>
 
@@ -42,6 +43,16 @@
     </p>
   </div>
 </div>
+
+<!-- MY ACCOUNT -->
+<div id="accountBox" class="container mt-5" style="display:none;">
+  <div class="card p-4 mx-auto text-center" style="max-width:400px;">
+    <h4 class="mb-3">✓ Logged In</h4>
+    <p id="accountPhone" class="text-muted"></p>
+    <button onclick="openProperties()" class="btn btn-warning w-100 mb-2">View Properties</button>
+    <button onclick="signOut()" class="btn btn-danger w-100">Sign Out</button>
+  </div>
+</div>
 <!-- SIGN UP -->
 <div id="signUpBox" class="container mt-5" style="display:none;">
   <div class="card p-4 mx-auto" style="max-width:400px;">
@@ -49,6 +60,7 @@
     <input id="signName" class="form-control mb-3" placeholder="Your Name">
     <input id="signPhone" class="form-control mb-3" placeholder="Your Phone Number">
     <input id="signPassword" type="password" class="form-control mb-3" placeholder="Create Password">
+    <input id="signEmail" type="email" class="form-control mb-3" placeholder="Your Email">
     <button onclick="signUp()" class="btn btn-warning w-100">Sign Up</button>
     <p class="text-center mt-3 mb-0">Already a member?
       <a href="#" onclick="showSignIn()">Sign In</a>
@@ -60,10 +72,11 @@
   
 
   <!-- HIDDEN CONTENT -->
-   
-  <div id="mainContent" class="container pt-3 pb-3">
-    <h2 class="text-center text-white mb-1">Vraj Residency,4th Parklands</h2>
+  <div id="mainContent" class="container pt-3 pb-3" style="display:none;">
+ <h2 class="text-center text-white mb-1">Our Properties</h2>
+ <p class="text-center text-white">By Vraj Builders Limited</p>
     
+    <h3 class="text-center text-white">🏠 Vraj Residency, 4th Parklands</h3>
       <div class="about-card">
   <div class="about-tag">BUY • RENT • INVEST</div>
   <h3>We Sell & Let Apartments in Parklands</h3>
@@ -120,6 +133,9 @@
 </div>
 <script>
 function showSection(name){
+  document.getElementById('loginBox').style.display = 'none';
+  document.getElementById('signUpBox').style.display = 'none';
+  document.getElementById('accountBox').style.display = 'none';
   document.getElementById('photosSection').style.display = name=='photos' ? 'block':'none';
   document.getElementById('vrajCarousel').style.display = name=='home' ? 'block':'none';
   ['services','book','settings','about','contact'].forEach(s=>{
@@ -257,21 +273,69 @@ function closePhoto(){document.getElementById('photoViewer').style.display='none
     document.getElementById("loginBox").style.display = "block";
   }
 
+  function updateMemberBtn() {
+  let btn = document.getElementById("memberBtn");
+  if (localStorage.getItem("vrajLoggedIn") == "yes") {
+    btn.innerHTML = "✓ LOGGED IN";
+  } else {
+    btn.innerHTML = "🔒 MEMBER LOGIN";
+  }
+}
+
+function openMember() {
+  document.getElementById("signUpBox").style.display = "none";
+  if (localStorage.getItem("vrajLoggedIn") == "yes") {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("accountBox").style.display = "block";
+    document.getElementById("accountPhone").innerHTML = "Status: Approved";
+  } else {
+    document.getElementById("accountBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+  }
+  window.scrollTo(0, 0);
+}
+
+function signOut() {
+  localStorage.removeItem("vrajLoggedIn");
+  updateMemberBtn();
+  openMember();
+  alert("You have signed out");
+}
+
   function signUp() {
     let name = document.getElementById("signName").value;
     let phone = document.getElementById("signPhone").value;
     let password = document.getElementById("signPassword").value;
+    let email = document.getElementById("signEmail").value;
 
-    if (name == "" || phone == "" || password == "") {
+    if (name == "" || phone == "" || password == "" || email == "") {
       alert("Please fill all boxes");
       return;
     }
+    if (!/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password)) {
+  alert("Password must be 8+ characters with letters, numbers and a symbol like @ # !");
+  return;
+}
 
     localStorage.setItem("vrajName", name);
     localStorage.setItem("vrajPhone", phone);
+    localStorage.setItem("vrajEmail", email);
+    alert("Account created, " + name + "! Wait for admin approval. We will email you.");
+    localStorage.setItem("vrajApproved", "pending");
     localStorage.setItem("vrajPassword", password);
-
-    alert("Account created, " + name + "! Now sign in.");
+    fetch("https://api.web3forms.com/submit", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", "Accept": "application/json" },
+  body: JSON.stringify({
+    access_key: "f07ab0ce-bd42-4bd8-9750-25eb6c74c428",
+    subject: "New VRAJ user pending approval",
+    name: name,
+    phone: phone,
+    email: email,
+    message: "New user registered and is waiting for admin approval."
+  })
+}).then(r => r.text()).then(t => alert("Email reply: " + t)).catch(e => alert("Email error: " + e));
+   
     showSignIn();
   }
 
@@ -281,6 +345,8 @@ function closePhoto(){document.getElementById('photoViewer').style.display='none
 
     let savedPhone = localStorage.getItem("vrajPhone");
     let savedPassword = localStorage.getItem("vrajPassword");
+    let savedEmail = localStorage.getItem("vrajEmail");
+    let savedApproved = localStorage.getItem("vrajApproved");
 
     if (savedPhone == null) {
       alert("No account found. Please Sign Up first.");
@@ -288,15 +354,91 @@ function closePhoto(){document.getElementById('photoViewer').style.display='none
       return;
     }
 
+    if (savedApproved != "approved") {
+  alert("Your account is pending admin approval. Please wait for email confirmation.");
+  return;
+}
     if (phone == savedPhone && password == savedPassword) {
       document.getElementById("loginBox").style.display = "none";
       document.getElementById("mainContent").style.display = "block";
+      localStorage.setItem("vrajLoggedIn", "yes");
+      updateMemberBtn();
     } else {
       alert("Wrong phone or incorrect password");
     }
   }
+  function openProperties() {
+  if (localStorage.getItem("vrajLoggedIn") == "yes" && localStorage.getItem("vrajApproved") == "approved") {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("mainContent").scrollIntoView();
+  } else {
+  alert("Log in to view properties");
+  openMember();
+}
+}
+updateMemberBtn();
 </script>
- 
+ <footer class="text-center py-3">
+  <button onclick="openAdmin()" class="btn btn-dark">🔐 Admin</button>
+  <div id="adminBox" style="display:none;" class="mt-3">
+    <h4>Welcome to Admin Page</h4>
+    <p>Are you an admin?</p>
+    <button onclick="adminYes()" class="btn btn-success">Yes</button>
+    <button onclick="document.getElementById('adminBox').style.display='none'" class="btn btn-secondary">No</button>
+    <div id="adminLogin" style="display:none;" class="mt-3">
+      <input id="adminEmail" type="email" class="form-control mb-2" placeholder="Admin Email">
+      <input id="adminPassword" type="password" class="form-control mb-2" placeholder="Admin Password">
+      <button onclick="adminSignIn()" class="btn btn-primary">Sign In as Admin</button>
+    </div>
+    <div id="adminPanel" style="display:none;" class="mt-3">
+      <p id="pendingUser"></p>
+      <button onclick="approveUser()" class="btn btn-success">Approve User</button>
+      <button onclick="rejectUser()" class="btn btn-danger">Reject User</button>
+    </div>
+  </div>
+</footer>
+<script>
+function openAdmin() {
+  document.getElementById("adminBox").style.display = "block";
+}
+function adminYes() {
+  document.getElementById("adminLogin").style.display = "block";
+}
+function adminSignIn() {
+  let e = document.getElementById("adminEmail").value;
+  let p = document.getElementById("adminPassword").value;
+  if (e == "kilonzodavid576@gmail.com" && p == "Admin123!") {
+    document.getElementById("adminPanel").style.display = "block";
+    document.getElementById("pendingUser").innerText =
+      "Pending: " + localStorage.getItem("vrajName") + " | " +
+      localStorage.getItem("vrajPhone") + " | " +
+      localStorage.getItem("vrajEmail") + " | Status: " +
+      localStorage.getItem("vrajApproved");
+  } else {
+    alert("Wrong admin email or password");
+  }
+}
+function approveUser() {
+  localStorage.setItem("vrajApproved", "approved");
+  emailjs.send("service_8au5nri", "template_1jhkd49", {
+    name: localStorage.getItem("vrajName"),
+    email: localStorage.getItem("vrajEmail")
+  }).then(function() {
+    alert("User approved. Email sent to " + localStorage.getItem("vrajEmail"));
+  }, function(error) {
+    alert("User approved, but email failed: " + JSON.stringify(error));
+  });
+}
+function rejectUser() {
+  localStorage.setItem("vrajApproved", "rejected");
+  alert("User rejected.");
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init("5mcAC9m9Z3HRDaiO8");
+</script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
